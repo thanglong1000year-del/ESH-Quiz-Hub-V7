@@ -11,6 +11,7 @@ import AssignmentsPage from "@/app/pages/teacher/AssignmentsPage";
 import AssignmentResultsPage from "@/app/pages/teacher/AssignmentResultsPage";
 import WrittenSubmissionsPage from "@/app/pages/teacher/WrittenSubmissionsPage";
 import ReportCampaignsPage from "@/app/pages/teacher/ReportCampaignsPage";
+import HelpCenterPage from "@/app/pages/teacher/HelpCenterPage";
 import PreviewAssignmentPage from "@/app/pages/teacher/PreviewAssignmentPage";
 import TakeAssignmentPage from "@/app/pages/student/TakeAssignmentPage";
 import ParentProgressPage from "@/app/pages/parent/ParentProgressPage";
@@ -77,6 +78,14 @@ export default function App() {
           element={
             <RequireAuth>
               <QuestionBankPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/help"
+          element={
+            <RequireAuth>
+              <HelpCenterPage />
             </RequireAuth>
           }
         />

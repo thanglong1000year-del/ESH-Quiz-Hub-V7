@@ -4,6 +4,7 @@ import { useAuth } from "@shared/lib/auth-context";
 import { usePlatformConfig } from "@shared/lib/platform";
 import { createClass, subscribeClasses } from "@shared/lib/classes";
 import type { ClassRoom } from "@shared/types/core";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 export default function ClassesPage() {
   const { profile } = useAuth();
@@ -41,7 +42,10 @@ export default function ClassesPage() {
       </Link>
 
       <div className="mt-2 mb-6">
-        <h1 className="text-xl font-semibold text-slate-900">Lớp học</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-slate-900">Lớp học</h1>
+          <AIGuideButton id="class-roster-bulk" />
+        </div>
         <p className="text-sm text-slate-500">Năm học hiện hành: {schoolYear}</p>
       </div>
 

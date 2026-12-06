@@ -60,6 +60,11 @@ export default function TeacherDashboard() {
       desc: "Quản lý lớp, danh sách học sinh, tạo đề, xem kết quả, mời giáo viên xem lớp.",
       to: "/classes",
     },
+    {
+      title: "Trung tâm hướng dẫn",
+      desc: "Mới dùng V7? Xem tổng hợp hướng dẫn + prompt AI cho từng chức năng ở đây.",
+      to: "/help",
+    },
   ];
 
   return (

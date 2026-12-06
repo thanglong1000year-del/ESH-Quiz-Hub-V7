@@ -5,6 +5,7 @@ import { usePlatformConfig } from "@shared/lib/platform";
 import { closeAssignment, publishAssignment, subscribeAssignments } from "@shared/lib/assignments";
 import type { Assignment } from "@shared/types/core";
 import CreateAssignmentDialog from "@/app/components/assignments/CreateAssignmentDialog";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 const STATUS_LABEL: Record<Assignment["status"], string> = {
   draft: "Chưa mở",
@@ -44,7 +45,10 @@ export default function AssignmentsPage() {
       </Link>
 
       <div className="flex items-center justify-between mt-2 mb-6">
-        <h1 className="text-xl font-semibold text-slate-900">Đề / bài giao</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-slate-900">Đề / bài giao</h1>
+          <AIGuideButton id="assignments" />
+        </div>
         {!isViewer && (
           <button className="btn-primary" onClick={() => setDialogOpen(true)}>
             + Tạo đề mới

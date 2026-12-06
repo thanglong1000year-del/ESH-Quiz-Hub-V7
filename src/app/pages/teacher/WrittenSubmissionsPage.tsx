@@ -12,6 +12,7 @@ import {
   toggleWrittenSubmission,
 } from "@shared/lib/written-submissions";
 import type { Student, WrittenSubmission, WrittenWeek } from "@shared/types/core";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 /**
  * Bài tập tự luận — chỉ tick học sinh đã nộp bài hay chưa theo từng tuần,
@@ -97,7 +98,10 @@ export default function WrittenSubmissionsPage() {
       </Link>
 
       <div className="mt-2 mb-6">
-        <h1 className="text-xl font-semibold text-slate-900">Bài tập tự luận</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-slate-900">Bài tập tự luận</h1>
+          <AIGuideButton id="written-submissions" />
+        </div>
         <p className="text-sm text-slate-500 mt-1">
           Chỉ đánh dấu học sinh đã nộp bài tự luận theo từng tuần — không chấm điểm, không nhận xét.
         </p>
