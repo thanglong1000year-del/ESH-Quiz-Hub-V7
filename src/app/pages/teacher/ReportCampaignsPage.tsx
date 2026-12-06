@@ -9,6 +9,7 @@ import {
   subscribeReportCampaigns,
 } from "@shared/lib/report-campaigns";
 import type { ReportCampaign, ReportRecipientMode } from "@shared/types/core";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 const STATUS_LABEL: Record<ReportCampaign["status"], string> = {
   scheduled: "Đã lên lịch",
@@ -88,7 +89,10 @@ export default function ReportCampaignsPage() {
       </Link>
 
       <div className="mt-2 mb-6">
-        <h1 className="text-xl font-semibold text-slate-900">Báo cáo/campaign</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-slate-900">Báo cáo/campaign</h1>
+          <AIGuideButton id="report-campaigns" />
+        </div>
         <p className="text-sm text-slate-500 mt-1">
           Gửi email báo cáo tiến độ (điểm trắc nghiệm trung bình + tỉ lệ nộp bài tự luận) cho học
           sinh/phụ huynh có khai báo email. Cần Owner bật Firebase Extension "Trigger Email" trên

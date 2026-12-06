@@ -18,6 +18,7 @@ import {
   subscribeClassInvites,
 } from "@shared/lib/teacher-invites";
 import type { Student, TeacherInvite } from "@shared/types/core";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 export default function ClassDetailPage() {
   const { classId } = useParams<{ classId: string }>();
@@ -161,9 +162,12 @@ export default function ClassDetailPage() {
 
       {!isViewer && (
         <div className="card mb-6 space-y-2">
-          <label className="block text-sm font-medium text-slate-700">
-            Thêm học sinh hàng loạt (mỗi dòng 1 học sinh)
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label className="block text-sm font-medium text-slate-700">
+              Thêm học sinh hàng loạt (mỗi dòng 1 học sinh)
+            </label>
+            <AIGuideButton id="class-roster-bulk" />
+          </div>
           <p className="text-xs text-slate-500">
             💡 Dán trực tiếp từ Excel/Sheets. Cách đơn giản nhất: mỗi dòng chỉ cần tên. Muốn thêm
             luôn email thì mỗi dòng ghi <strong>Tên, Email học sinh, Email phụ huynh</strong> (email
@@ -261,7 +265,10 @@ export default function ClassDetailPage() {
 
       {!isViewer && students.length > 0 && (
         <div className="card mb-6 space-y-2">
-          <h2 className="font-medium text-slate-900">Cập nhật email phụ huynh hàng loạt</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-medium text-slate-900">Cập nhật email phụ huynh hàng loạt</h2>
+            <AIGuideButton id="class-parent-bulk" />
+          </div>
           <p className="text-xs text-slate-500">
             💡 Dùng khi đã có danh sách lớp nhưng mới nhận được danh sách email phụ huynh sau — mỗi
             dòng ghi <strong>Tên học sinh, Email phụ huynh</strong>, hệ thống tự khớp theo đúng tên đã

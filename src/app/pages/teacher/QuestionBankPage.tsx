@@ -11,6 +11,7 @@ import type { Question } from "@shared/types/core";
 import QuestionForm from "@/app/components/questions/QuestionForm";
 import QuestionListItem from "@/app/components/questions/QuestionListItem";
 import BulkImportQuestionsPanel from "@/app/components/questions/BulkImportQuestionsPanel";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 export default function QuestionBankPage() {
   const { profile } = useAuth();
@@ -48,7 +49,10 @@ export default function QuestionBankPage() {
 
       <div className="flex items-center justify-between mt-2 mb-6">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Ngân hàng câu hỏi</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-semibold text-slate-900">Ngân hàng câu hỏi</h1>
+            <AIGuideButton id="question-bank" />
+          </div>
           <p className="text-sm text-slate-500">
             {questions.length} câu hỏi đang hoạt động
             {trashed.length > 0 && ` · ${trashed.length} trong thùng rác`}

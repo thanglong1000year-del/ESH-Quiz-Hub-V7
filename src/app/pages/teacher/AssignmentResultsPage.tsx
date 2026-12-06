@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useAuth } from "@shared/lib/auth-context";
 import { listSubmissionsForAssignment } from "@shared/lib/assignments";
 import type { Submission } from "@shared/types/core";
+import AIGuideButton from "@/app/components/AIGuideButton";
 
 export default function AssignmentResultsPage() {
   const { assignmentId } = useParams<{ assignmentId: string }>();
@@ -35,7 +36,10 @@ export default function AssignmentResultsPage() {
       </Link>
 
       <div className="mt-2 mb-6">
-        <h1 className="text-xl font-semibold text-slate-900">Kết quả bài làm</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold text-slate-900">Kết quả bài làm</h1>
+          <AIGuideButton id="assignment-results" />
+        </div>
         <p className="text-sm text-slate-500">
           {submissions.length} bài nộp · Điểm trung bình: {average}
         </p>
