@@ -34,6 +34,7 @@ trình tại [tài liệu kiến trúc](https://claude.ai/code/artifact/7498db22
 
 Chi tiết schema: [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md).
 Hướng dẫn chạy dev: [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md).
+Hướng dẫn sử dụng cho giáo viên mới (không cần biết kỹ thuật): [`docs/HUONG_DAN_GIAO_VIEN_MOI.md`](docs/HUONG_DAN_GIAO_VIEN_MOI.md).
 
 ## Trạng thái hiện tại
 
